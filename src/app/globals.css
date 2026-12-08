@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ground: #0e1117;
+  --bg-rail: #131720;
+  --bg-raised: #181d28;
+  --bg-panel: #1f2636;
+  --line: #273044;
+  --line-strong: #394661;
+  --ink: #f4efe6;
+  --ink-dim: #b4bece;
+  --ink-faint: #78849a;
+  --gold: #e6b84c;
+  --silver: #c6cdd8;
+  --copper: #d48a5c;
+  --profit: #3dd68c;
+  --loss: #ef6461;
+  --amber: #f0a442;
+  --q-poor: #9d9d9d;
+  --q-common: #f4efe6;
+  --q-uncommon: #2ee65b;
+  --q-rare: #3ea6ff;
+  --q-epic: #c06bff;
+  --q-legendary: #ff942e;
+}
+
+@theme inline {
+  --color-ground: var(--bg-ground);
+  --color-rail: var(--bg-rail);
+  --color-raised: var(--bg-raised);
+  --color-panel: var(--bg-panel);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-ink-faint: var(--ink-faint);
+  --color-gold: var(--gold);
+  --color-silver: var(--silver);
+  --color-copper: var(--copper);
+  --color-profit: var(--profit);
+  --color-loss: var(--loss);
+  --color-amber: var(--amber);
+  --font-display: var(--font-sora), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html,
+  body {
+    background-color: var(--bg-ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

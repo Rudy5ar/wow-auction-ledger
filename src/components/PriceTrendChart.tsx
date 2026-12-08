@@ -52,12 +52,12 @@ export function PriceTrendChart({
   if (history.length < 2) {
     const only = history[0];
     return (
-      <div className="rounded-xl border border-line bg-ground/60 p-4 text-xs text-ink-dim">
-        <div className="font-medium text-ink">Price history is warming up</div>
+      <div className="rounded border border-line bg-inset p-4 text-xs text-ink-dim">
+        <div className="font-semibold text-ink">Price history is warming up</div>
         <p className="mt-1 text-ink-faint">
           {only
-            ? `First snapshot recorded ${formatDateTime(only.recordedAt)} (${formatGoldText(only.minBuyout)} buyout · ${only.totalQuantity.toLocaleString()} listed). Trend lines plot automatically as hourly AH dumps accumulate.`
-            : "No price history recorded yet for this item."}
+            ? `First snapshot recorded ${formatDateTime(only.recordedAt)} (${formatGoldText(only.minBuyout)} buyout · ${only.totalQuantity.toLocaleString()} listed). Trend lines appear after two hourly snapshots.`
+            : "No price history recorded for this item yet."}
         </p>
       </div>
     );
@@ -67,29 +67,28 @@ export function PriceTrendChart({
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-4 text-xs text-ink-faint">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-gold" />
+          <span className="inline-flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-gold" aria-hidden />
             Min Buyout
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-profit" />
+          <span className="inline-flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-profit" aria-hidden />
             Market Value
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-sm bg-[#3b4d70]" />
+          <span className="inline-flex items-center gap-2">
+            <span className="h-2 w-2 rounded-sm bg-[#594c3f]" aria-hidden />
             AH Supply
           </span>
         </div>
-        <div className="flex items-center gap-1 rounded-lg border border-line bg-ground p-0.5 text-xs">
+        <div className="flex items-center gap-1 rounded border border-line bg-inset p-1 text-xs">
           {([1, 7, 30] as RangeOption[]).map((days) => (
             <button
               key={days}
               type="button"
               onClick={() => setRange(days)}
-              className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                range === days
-                  ? "bg-gold/15 text-gold"
-                  : "text-ink-faint hover:text-ink"
+              aria-pressed={range === days}
+              className={`ledger-interactive rounded px-2 py-1 font-medium ${
+                range === days ? "bg-panel text-gold" : "text-ink-faint hover:text-ink"
               }`}
             >
               {days === 1 ? "24h" : `${days}d`}
@@ -103,41 +102,41 @@ export function PriceTrendChart({
           <ComposedChart data={filtered} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="buyoutFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#E6B84C" stopOpacity={0.28} />
-                <stop offset="95%" stopColor="#E6B84C" stopOpacity={0.02} />
+                <stop offset="5%" stopColor="#D9A441" stopOpacity={0.24} />
+                <stop offset="95%" stopColor="#D9A441" stopOpacity={0.02} />
               </linearGradient>
             </defs>
-            <CartesianGrid stroke="#232c3f" strokeDasharray="3 3" vertical={false} />
+            <CartesianGrid stroke="#312B24" strokeDasharray="3 3" vertical={false} />
             <XAxis
               dataKey="recordedAt"
               tickFormatter={(v) => formatAxisTime(String(v), range)}
-              stroke="#78849a"
-              tick={{ fontSize: 11 }}
+              stroke="#968B7B"
+              tick={{ fontSize: 12 }}
               minTickGap={28}
               padding={{ left: 16, right: 16 }}
             />
             <YAxis
               yAxisId="price"
               tickFormatter={(v) => formatAxisGold(Number(v))}
-              stroke="#78849a"
-              tick={{ fontSize: 11 }}
+              stroke="#968B7B"
+              tick={{ fontSize: 12 }}
               width={56}
             />
             <YAxis
               yAxisId="qty"
               orientation="right"
-              stroke="#4d5c78"
-              tick={{ fontSize: 10 }}
-              width={42}
+              stroke="#6F6558"
+              tick={{ fontSize: 12 }}
+              width={44}
               hide={compact}
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: "#131720",
-                borderColor: "#394661",
-                borderRadius: "10px",
+                backgroundColor: "#1E1A16",
+                borderColor: "#4A4035",
+                borderRadius: "6px",
                 fontSize: "12px",
-                color: "#F4EFE6",
+                color: "#F2ECE1",
               }}
               labelFormatter={(label) => formatDateTime(String(label))}
               formatter={(value, name) => {
@@ -151,8 +150,8 @@ export function PriceTrendChart({
             <Bar
               yAxisId="qty"
               dataKey="totalQuantity"
-              fill="#304060"
-              opacity={0.45}
+              fill="#594C3F"
+              opacity={0.5}
               radius={[2, 2, 0, 0]}
               maxBarSize={18}
             />
@@ -160,17 +159,17 @@ export function PriceTrendChart({
               yAxisId="price"
               type="monotone"
               dataKey="minBuyout"
-              stroke="#E6B84C"
+              stroke="#D9A441"
               strokeWidth={2}
               fill="url(#buyoutFill)"
               dot={false}
-              activeDot={{ r: 4, fill: "#E6B84C" }}
+              activeDot={{ r: 4, fill: "#D9A441" }}
             />
             <Line
               yAxisId="price"
               type="monotone"
               dataKey="marketValue"
-              stroke="#3DD68C"
+              stroke="#5FB878"
               strokeWidth={1.75}
               strokeDasharray="4 3"
               dot={false}

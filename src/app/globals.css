@@ -1,27 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --bg-ground: #0e1117;
-  --bg-rail: #131720;
-  --bg-raised: #181d28;
-  --bg-panel: #1f2636;
-  --line: #273044;
-  --line-strong: #394661;
-  --ink: #f4efe6;
-  --ink-dim: #b4bece;
-  --ink-faint: #78849a;
-  --gold: #e6b84c;
-  --silver: #c6cdd8;
-  --copper: #d48a5c;
-  --profit: #3dd68c;
-  --loss: #ef6461;
-  --amber: #f0a442;
+  /* Dark Ironforge Ledger palette — warm smoked iron & burnished brass */
+  --bg-ground: #141210;
+  --bg-rail: #191613;
+  --bg-raised: #1e1a16;
+  --bg-panel: #27221d;
+  --bg-inset: #100e0c;
+
+  --line: #312b24;
+  --line-strong: #4a4035;
+
+  /* Ink ramp — all >= 4.5:1 AA contrast on ground and raised surfaces */
+  --ink: #f2ece1;
+  --ink-dim: #bdb2a2;
+  --ink-faint: #968b7b;
+
+  /* Warcraft monetary & semantic accents */
+  --gold: #d9a441;
+  --gold-bright: #e8bc62;
+  --silver: #c8ced4;
+  --copper: #cc7e4e;
+  --profit: #5fb878;
+  --loss: #dc685e;
+  --amber: #e29b3e;
+
+  /* Authentic WoW Classic item quality colors tuned for dark legibility */
   --q-poor: #9d9d9d;
-  --q-common: #f4efe6;
-  --q-uncommon: #2ee65b;
-  --q-rare: #3ea6ff;
-  --q-epic: #c06bff;
-  --q-legendary: #ff942e;
+  --q-common: #f2ece1;
+  --q-uncommon: #4ad657;
+  --q-rare: #4ca6ff;
+  --q-epic: #c678ff;
+  --q-legendary: #ff8c2e;
+
+  /* Motion tokens */
+  --ease-ledger: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 240ms;
+  --dur-med: 420ms;
 }
 
 @theme inline {
@@ -29,36 +44,180 @@
   --color-rail: var(--bg-rail);
   --color-raised: var(--bg-raised);
   --color-panel: var(--bg-panel);
+  --color-inset: var(--bg-inset);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-ink: var(--ink);
   --color-ink-dim: var(--ink-dim);
   --color-ink-faint: var(--ink-faint);
   --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
   --color-silver: var(--silver);
   --color-copper: var(--copper);
   --color-profit: var(--profit);
   --color-loss: var(--loss);
   --color-amber: var(--amber);
-  --font-display: var(--font-sora), system-ui, sans-serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
 }
 
 @layer base {
   * {
     border-color: var(--line);
   }
+
   html,
   body {
     background-color: var(--bg-ground);
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Named text styles — snapped strictly to Tailwind type scale (12, 14, 16, 18, 20, 24, 30) */
+.heading-1 {
+  font-family: var(--font-display);
+  font-size: 1.875rem; /* 30px */
+  line-height: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.heading-2 {
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px */
+  line-height: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.title-1 {
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.body-1 {
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.375rem;
+  color: var(--ink-dim);
+}
+
+.caption-1 {
+  font-family: var(--font-sans);
+  font-size: 0.75rem; /* 12px */
+  line-height: 1rem;
+  color: var(--ink-faint);
+}
+
+.label-1 {
+  font-family: var(--font-sans);
+  font-size: 0.75rem; /* 12px */
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
 }
 
 .font-mono-num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+/* Deliberate interaction curve (no browser default ease/linear) */
+.ledger-interactive {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-ledger);
+}
+
+.ledger-interactive:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 50;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--gold);
+  background: var(--bg-raised);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 16px;
+}
+
+/* Authentic WoW slot frame */
+.wow-slot {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+}
+
+/* Subtle metallic coin pip for gold / silver / copper */
+.coin-pip {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  margin-left: 3px;
+  vertical-align: baseline;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes ledger-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.skeleton-bar {
+  background-color: var(--bg-panel);
+  animation: ledger-pulse 1.6s var(--ease-ledger) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ledger-interactive {
+    transition-duration: 0ms;
+  }
+  .ledger-interactive:active:not(:disabled) {
+    transform: none;
+  }
+  .skeleton-bar {
+    animation: none;
+    opacity: 0.6;
+  }
 }

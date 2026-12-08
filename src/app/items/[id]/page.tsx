@@ -5,7 +5,13 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { CoinValue } from "@/components/CoinValue";
 import { PriceTrendChart } from "@/components/PriceTrendChart";
-import { formatDateTime, formatRelativeTime, qualityColorClass, wowheadClassicUrl } from "@/lib/format";
+import {
+  formatDateTime,
+  formatRelativeTime,
+  qualityBorderClass,
+  qualityColorClass,
+  wowheadClassicUrl,
+} from "@/lib/format";
 import { getItemDetailWithHistory } from "@/lib/profit/itemHistory";
 
 export const dynamic = "force-dynamic";
@@ -28,37 +34,37 @@ export default async function ItemDetailPage({
     <div className="flex flex-col gap-6">
       <Link
         href="/"
-        className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-ink-dim hover:text-gold"
+        className="ledger-interactive inline-flex w-fit items-center gap-2 text-xs font-medium text-ink-dim hover:text-gold"
       >
-        <ArrowLeft size={14} />
-        Back to Craft Profit
+        <ArrowLeft size={14} strokeWidth={1.75} aria-hidden />
+        Back to Craft Ledger
       </Link>
 
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
-        <div className="flex items-center gap-4">
+      {/* Item Masthead */}
+      <section className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-6">
+        <div className="flex items-start gap-4">
           {item.iconUrl ? (
             <Image
               src={item.iconUrl}
               alt={item.name}
               width={56}
               height={56}
-              className="h-14 w-14 rounded-xl border border-line-strong"
+              className={`wow-slot h-14 w-14 shrink-0 rounded-md border bg-inset ${qualityBorderClass(
+                item.quality,
+              )}`}
             />
           ) : (
-            <div className="h-14 w-14 rounded-xl border border-line bg-raised" />
+            <div className="h-14 w-14 shrink-0 rounded-md border border-line bg-inset" />
           )}
           <div>
-            <h1 className={`font-display text-2xl font-bold tracking-tight ${qualityColorClass(item.quality)}`}>
-              {item.name}
-            </h1>
-            <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-ink-faint">
+            <h1 className={`heading-1 ${qualityColorClass(item.quality)}`}>{item.name}</h1>
+            <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-ink-faint">
               <span>
                 {item.itemClass ?? "Item"}
                 {item.itemSubclass ? ` · ${item.itemSubclass}` : ""}
               </span>
               {item.isVendorItem && item.purchasePrice > 0 ? (
-                <span className="rounded bg-panel px-2 py-0.5 text-ink-dim">
+                <span className="rounded border border-line bg-raised px-2 py-0.5 text-ink-dim">
                   Vendor: <CoinValue copper={item.purchasePrice} />
                 </span>
               ) : null}
@@ -66,50 +72,53 @@ export default async function ItemDetailPage({
                 href={wowheadClassicUrl(item.id)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-gold hover:underline"
+                className="ledger-interactive inline-flex items-center gap-1 font-medium text-gold hover:underline"
               >
                 Wowhead Classic
-                <ArrowUpRight size={12} />
+                <ArrowUpRight size={13} strokeWidth={1.75} aria-hidden />
               </a>
             </div>
             {item.description ? (
-              <p className="mt-2 max-w-2xl text-xs text-profit/90">{item.description}</p>
+              <p className="mt-2 max-w-2xl text-xs text-profit">{item.description}</p>
             ) : null}
           </div>
         </div>
         {latest ? (
-          <div className="rounded-lg border border-line bg-raised px-3 py-2 text-xs text-ink-faint">
+          <div className="rounded border border-line bg-raised px-4 py-2 text-xs text-ink-faint">
             Snapshot{" "}
-            <span className="font-mono-num font-semibold text-ink" title={formatDateTime(latest.snapshotAt)}>
+            <span
+              className="font-mono-num ml-1 font-semibold text-ink"
+              title={formatDateTime(latest.snapshotAt)}
+            >
               {formatRelativeTime(latest.snapshotAt)}
             </span>
           </div>
         ) : null}
-      </div>
+      </section>
 
-      {/* Stat Cards */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-        <div className="rounded-xl border border-line bg-raised p-4">
-          <div className="text-[11px] font-semibold tracking-wider text-ink-faint uppercase">Min Buyout</div>
-          <div className="mt-1.5 text-lg font-bold">
+      {/* Unified Price Strip */}
+      <section className="grid grid-cols-2 divide-y divide-line overflow-hidden rounded-lg border border-line bg-raised sm:grid-cols-5 sm:divide-x sm:divide-y-0">
+        <div className="p-4">
+          <div className="label-1">Min Buyout</div>
+          <div className="mt-2 text-lg font-semibold">
             <CoinValue copper={latest?.minBuyout} />
           </div>
         </div>
-        <div className="rounded-xl border border-line bg-raised p-4">
-          <div className="text-[11px] font-semibold tracking-wider text-ink-faint uppercase">Market Value</div>
-          <div className="mt-1.5 text-lg font-bold">
+        <div className="p-4">
+          <div className="label-1">Market Value</div>
+          <div className="mt-2 text-lg font-semibold">
             <CoinValue copper={latest?.marketValue} />
           </div>
         </div>
-        <div className="rounded-xl border border-line bg-raised p-4">
-          <div className="text-[11px] font-semibold tracking-wider text-ink-faint uppercase">7d Average</div>
-          <div className="mt-1.5 text-lg font-bold">
+        <div className="p-4">
+          <div className="label-1">7d Average</div>
+          <div className="mt-2 text-lg font-semibold">
             <CoinValue copper={latest?.avg7d} />
           </div>
         </div>
-        <div className="rounded-xl border border-line bg-raised p-4">
-          <div className="text-[11px] font-semibold tracking-wider text-ink-faint uppercase">vs 7d Avg</div>
-          <div className="font-mono-num mt-1.5 text-lg font-bold">
+        <div className="p-4">
+          <div className="label-1">vs 7d Avg</div>
+          <div className="font-mono-num mt-2 text-lg font-semibold">
             {latest?.pctVs7d !== null && latest?.pctVs7d !== undefined ? (
               <span className={latest.pctVs7d < 0 ? "text-profit" : "text-gold"}>
                 {latest.pctVs7d > 0 ? "+" : ""}
@@ -120,42 +129,36 @@ export default async function ItemDetailPage({
             )}
           </div>
         </div>
-        <div className="rounded-xl border border-line bg-raised p-4">
-          <div className="text-[11px] font-semibold tracking-wider text-ink-faint uppercase">AH Supply</div>
-          <div className="font-mono-num mt-1.5 text-lg font-bold text-ink">
+        <div className="col-span-2 p-4 sm:col-span-1">
+          <div className="label-1">AH Supply</div>
+          <div className="font-mono-num mt-2 text-lg font-semibold text-ink">
             {latest ? latest.totalQuantity.toLocaleString() : "—"}
           </div>
-          {latest ? (
-            <div className="text-[11px] text-ink-faint">{latest.numAuctions} listings</div>
-          ) : null}
+          {latest ? <div className="caption-1 mt-1">{latest.numAuctions} listings</div> : null}
         </div>
-      </div>
+      </section>
 
       {/* Main Price & Supply Trend Chart */}
-      <section className="rounded-xl border border-line bg-raised p-5">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-display text-base font-semibold text-ink">
-            Hourly Price &amp; Supply Trend
-          </h2>
-          <span className="text-xs text-ink-faint">{history.length} snapshots recorded</span>
+      <section className="rounded-lg border border-line bg-raised p-6">
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <h2 className="heading-2">Hourly Price &amp; Supply Trend</h2>
+          <span className="font-mono-num caption-1">{history.length} snapshots</span>
         </div>
         <PriceTrendChart history={history} />
       </section>
 
       {/* Crafted By / Used In */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-line bg-raised p-5">
-          <h2 className="font-display text-sm font-semibold text-ink">
-            Crafted By ({craftedBy.length})
-          </h2>
+        <section className="rounded-lg border border-line bg-raised p-6">
+          <h2 className="heading-2">Crafted By ({craftedBy.length})</h2>
           {craftedBy.length === 0 ? (
-            <p className="mt-2 text-xs text-ink-faint">Raw / dropped / vendor item (not crafted).</p>
+            <p className="body-1 mt-2">Raw, dropped, or vendor item (not crafted).</p>
           ) : (
-            <ul className="mt-3 divide-y divide-line/60 text-xs">
+            <ul className="mt-3 divide-y divide-line text-sm">
               {craftedBy.map((r) => (
                 <li key={r.recipeId} className="flex items-center justify-between py-2">
                   <span className="font-medium text-ink">{r.recipeName}</span>
-                  <span className="text-ink-faint">
+                  <span className="caption-1">
                     {r.professionName} · yields ×{r.craftedQty}
                   </span>
                 </li>
@@ -164,24 +167,25 @@ export default async function ItemDetailPage({
           )}
         </section>
 
-        <section className="rounded-xl border border-line bg-raised p-5">
-          <h2 className="font-display text-sm font-semibold text-ink">
-            Used As Reagent In ({usedIn.length})
-          </h2>
+        <section className="rounded-lg border border-line bg-raised p-6">
+          <h2 className="heading-2">Used As Reagent In ({usedIn.length})</h2>
           {usedIn.length === 0 ? (
-            <p className="mt-2 text-xs text-ink-faint">Not used as a reagent in indexed crafting recipes.</p>
+            <p className="body-1 mt-2">Not used as a reagent in indexed recipes.</p>
           ) : (
-            <ul className="mt-3 max-h-64 divide-y divide-line/60 overflow-y-auto text-xs">
+            <ul className="mt-3 max-h-64 divide-y divide-line overflow-y-auto text-sm">
               {usedIn.map((u) => (
                 <li key={u.recipeId} className="flex items-center justify-between py-2">
                   {u.craftedItemId ? (
-                    <Link href={`/items/${u.craftedItemId}`} className="font-medium text-gold hover:underline">
+                    <Link
+                      href={`/items/${u.craftedItemId}`}
+                      className="font-medium text-gold hover:underline"
+                    >
                       {u.recipeName}
                     </Link>
                   ) : (
                     <span className="font-medium text-ink">{u.recipeName}</span>
                   )}
-                  <span className="text-ink-faint">
+                  <span className="caption-1">
                     {u.professionName} · needs {u.quantity}×
                   </span>
                 </li>

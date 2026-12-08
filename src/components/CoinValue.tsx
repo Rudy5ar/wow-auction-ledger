@@ -24,24 +24,29 @@ export function CoinValue({
     : "text-ink";
 
   return (
-    <span className={`font-mono-num inline-flex items-baseline gap-1 whitespace-nowrap ${signTone} ${className}`}>
-      {prefix ? <span>{prefix}</span> : null}
+    <span
+      className={`font-mono-num inline-flex items-baseline gap-2 whitespace-nowrap ${signTone} ${className}`}
+    >
+      {prefix ? <span className="-mr-1">{prefix}</span> : null}
       {gold > 0 ? (
-        <span>
+        <span className="inline-flex items-baseline">
           <span className="font-semibold">{gold.toLocaleString()}</span>
-          <span className="ml-0.5 text-[11px] font-semibold text-gold">g</span>
+          <span className="coin-pip bg-gold" aria-hidden />
+          <span className="sr-only">g</span>
         </span>
       ) : null}
       {gold > 0 || silver > 0 ? (
-        <span>
+        <span className="inline-flex items-baseline">
           <span className="font-medium">{gold > 0 ? String(silver).padStart(2, "0") : silver}</span>
-          <span className="ml-0.5 text-[11px] font-semibold text-silver">s</span>
+          <span className="coin-pip bg-silver" aria-hidden />
+          <span className="sr-only">s</span>
         </span>
       ) : null}
       {gold === 0 ? (
-        <span>
+        <span className="inline-flex items-baseline">
           <span>{silver > 0 ? String(c).padStart(2, "0") : c}</span>
-          <span className="ml-0.5 text-[11px] font-semibold text-copper">c</span>
+          <span className="coin-pip bg-copper" aria-hidden />
+          <span className="sr-only">c</span>
         </span>
       ) : null}
     </span>

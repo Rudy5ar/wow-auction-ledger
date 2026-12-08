@@ -6,7 +6,7 @@ import { getCraftingDashboard } from "@/lib/profit/engine";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Material Trends",
+  title: "Materials",
 };
 
 export default async function MaterialsPage() {
@@ -14,20 +14,21 @@ export default async function MaterialsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
-        <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
-            Material Trends &amp; Buy Signals
-          </h1>
-          <p className="mt-1 text-sm text-ink-dim">
-            Crafting reagents on {data.market.rulesetName} · Alliance, ranked by discount vs 7-day average. Click any
-            material to inspect its hourly price &amp; supply graph.
+      <section className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
+        <div className="max-w-xl">
+          <h1 className="heading-1">Material Trends</h1>
+          <p className="body-1 mt-2">
+            Crafting reagents on {data.market.rulesetName} · Alliance, ranked by discount vs 7-day
+            average. Select any material to inspect hourly price and supply history.
           </p>
         </div>
-        <div className="rounded-lg border border-line bg-raised px-3 py-2 text-xs text-ink-faint">
-          Updated <span className="font-mono-num font-semibold text-ink">{formatRelativeTime(data.market.lastIngestedAt)}</span>
+        <div className="rounded border border-line bg-raised px-4 py-2 text-xs text-ink-faint">
+          Snapshot{" "}
+          <span className="font-mono-num ml-1 font-semibold text-ink">
+            {formatRelativeTime(data.market.lastIngestedAt)}
+          </span>
         </div>
-      </div>
+      </section>
 
       <MaterialsBoard materials={data.materialDeals} />
     </div>

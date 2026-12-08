@@ -60,15 +60,32 @@ export function qualityColorClass(quality: string | null | undefined): string {
     case "POOR":
       return "text-[#9D9D9D]";
     case "UNCOMMON":
-      return "text-[#2EE65B]";
+      return "text-[#4AD657]";
     case "RARE":
-      return "text-[#3EA6FF]";
+      return "text-[#4CA6FF]";
     case "EPIC":
-      return "text-[#C06BFF]";
+      return "text-[#C678FF]";
     case "LEGENDARY":
-      return "text-[#FF942E]";
+      return "text-[#FF8C2E]";
     default:
       return "text-ink";
+  }
+}
+
+export function qualityBorderClass(quality: string | null | undefined): string {
+  switch ((quality ?? "COMMON").toUpperCase()) {
+    case "POOR":
+      return "border-[#6E6E6E]";
+    case "UNCOMMON":
+      return "border-[#389E44]";
+    case "RARE":
+      return "border-[#3A7FC4]";
+    case "EPIC":
+      return "border-[#9658C7]";
+    case "LEGENDARY":
+      return "border-[#CC6E22]";
+    default:
+      return "border-line-strong";
   }
 }
 

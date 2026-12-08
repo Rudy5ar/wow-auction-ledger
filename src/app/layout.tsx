@@ -1,33 +1,34 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Sora } from "next/font/google";
+import { Cinzel, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 
 import { AppShell } from "@/components/AppShell";
 import "./globals.css";
 
-const sora = Sora({
+const cinzel = Cinzel({
   subsets: ["latin"],
-  variable: "--font-sora",
-  weight: ["500", "600", "700"],
+  variable: "--font-cinzel",
+  weight: ["600", "700"],
 });
 
-const inter = Inter({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-ibm-plex-sans",
+  weight: ["400", "500", "600", "700"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-ibm-plex-mono",
   weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Forever Ledger — WoW: Forever Crafting & AH Trends",
+    default: "Forever Ledger — WoW: Forever Crafting & AH Margins",
     template: "%s — Forever Ledger",
   },
   description:
-    "Live WoW: Forever (EU Normal · Alliance) crafting profit calculator, reagent buy lists, and hourly Auction House price trend graphs.",
+    "Live WoW: Forever (EU Normal · Alliance) crafting profit ledger, reagent shopping lists, and hourly Auction House price history.",
 };
 
 export default function RootLayout({
@@ -36,7 +37,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sora.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      className={`${cinzel.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+    >
       <body className="min-h-screen bg-ground text-ink">
         <AppShell>{children}</AppShell>
       </body>

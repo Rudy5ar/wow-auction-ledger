@@ -52,7 +52,7 @@ export function PriceTrendChart({
   if (history.length < 2) {
     const only = history[0];
     return (
-      <div className="rounded border border-line bg-inset p-4 text-xs text-ink-dim">
+      <div className="rounded bg-inset p-4 text-xs text-ink-dim">
         <div className="font-semibold text-ink">Price history is warming up</div>
         <p className="mt-1 text-ink-faint">
           {only
@@ -80,7 +80,7 @@ export function PriceTrendChart({
             AH Supply
           </span>
         </div>
-        <div className="flex items-center gap-1 rounded border border-line bg-inset p-1 text-xs">
+        <div className="flex items-center gap-1 rounded bg-inset p-1 text-xs">
           {([1, 7, 30] as RangeOption[]).map((days) => (
             <button
               key={days}
@@ -133,7 +133,8 @@ export function PriceTrendChart({
             <Tooltip
               contentStyle={{
                 backgroundColor: "#1E1A16",
-                borderColor: "#4A4035",
+                border: "none",
+                boxShadow: "0 12px 32px rgba(0, 0, 0, 0.55)",
                 borderRadius: "6px",
                 fontSize: "12px",
                 color: "#F2ECE1",
@@ -169,7 +170,7 @@ export function PriceTrendChart({
               yAxisId="price"
               type="monotone"
               dataKey="marketValue"
-              stroke="#5FB878"
+              stroke="#69B385"
               strokeWidth={1.75}
               strokeDasharray="4 3"
               dot={false}

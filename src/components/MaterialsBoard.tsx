@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { RotateCcw, Search, TrendingDown, TrendingUp, X } from "lucide-react";
 
 import { CoinValue } from "@/components/CoinValue";
-import { qualityBorderClass, qualityColorClass } from "@/lib/format";
+import { qualityColorClass } from "@/lib/format";
 import type { MaterialMoverRow } from "@/lib/profit/engine";
 
 export function MaterialsBoard({ materials }: { materials: MaterialMoverRow[] }) {
@@ -33,9 +33,9 @@ export function MaterialsBoard({ materials }: { materials: MaterialMoverRow[] })
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-4 rounded-lg border border-line bg-raised p-4">
+      <div className="flex flex-col gap-4 rounded-md bg-raised p-4">
         <div
-          className="flex flex-wrap items-center gap-1 border-b border-line pb-3"
+          className="flex flex-wrap items-center gap-1 pb-1"
           role="tablist"
           aria-label="Material categories"
         >
@@ -44,10 +44,10 @@ export function MaterialsBoard({ materials }: { materials: MaterialMoverRow[] })
             role="tab"
             aria-selected={subclass === "all"}
             onClick={() => setSubclass("all")}
-            className={`ledger-interactive min-h-9 rounded border px-3 py-1 text-xs font-semibold ${
+            className={`ledger-interactive min-h-9 rounded px-3 py-1 text-xs font-medium ${
               subclass === "all"
-                ? "border-gold bg-panel text-gold"
-                : "border-transparent text-ink-dim hover:border-line hover:bg-inset hover:text-ink"
+                ? "bg-panel text-gold"
+                : "text-ink-dim hover:bg-inset hover:text-ink"
             }`}
           >
             All Reagents ({materials.length})
@@ -59,10 +59,10 @@ export function MaterialsBoard({ materials }: { materials: MaterialMoverRow[] })
               role="tab"
               aria-selected={subclass === name}
               onClick={() => setSubclass(name)}
-              className={`ledger-interactive min-h-9 rounded border px-3 py-1 text-xs font-semibold ${
+              className={`ledger-interactive min-h-9 rounded px-3 py-1 text-xs font-medium ${
                 subclass === name
-                  ? "border-gold bg-panel text-gold"
-                  : "border-transparent text-ink-dim hover:border-line hover:bg-inset hover:text-ink"
+                  ? "bg-panel text-gold"
+                  : "text-ink-dim hover:bg-inset hover:text-ink"
               }`}
             >
               {name} ({count})
@@ -83,7 +83,7 @@ export function MaterialsBoard({ materials }: { materials: MaterialMoverRow[] })
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter herbs, ores, dust, leather…"
             aria-label="Filter materials"
-            className="ledger-interactive h-10 w-full rounded border border-line bg-inset pl-9 pr-8 text-sm text-ink placeholder:text-ink-faint focus:border-gold focus:outline-none"
+            className="ledger-interactive h-10 w-full rounded bg-inset pl-9 pr-8 text-sm text-ink placeholder:text-ink-faint hover:bg-panel/60 focus:bg-panel focus:outline-none"
           />
           {search ? (
             <button
@@ -98,7 +98,7 @@ export function MaterialsBoard({ materials }: { materials: MaterialMoverRow[] })
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-line bg-raised">
+      <div className="overflow-hidden rounded-md bg-raised">
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 px-6 py-12 text-center">
             <div className="heading-2">No materials match this filter</div>
@@ -109,7 +109,7 @@ export function MaterialsBoard({ materials }: { materials: MaterialMoverRow[] })
                 setSearch("");
                 setSubclass("all");
               }}
-              className="ledger-interactive mt-1 inline-flex h-10 items-center gap-2 rounded border border-gold/60 bg-panel px-4 text-xs font-semibold text-gold hover:border-gold"
+              className="ledger-interactive mt-1 inline-flex h-10 items-center gap-2 rounded bg-panel px-4 text-xs font-semibold text-gold hover:bg-gold/15"
             >
               <RotateCcw size={14} strokeWidth={1.75} aria-hidden />
               Reset filters
@@ -119,7 +119,7 @@ export function MaterialsBoard({ materials }: { materials: MaterialMoverRow[] })
           <div className="overflow-x-auto">
             <table className="w-full min-w-[700px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-line bg-rail text-xs font-semibold tracking-wider text-ink-faint uppercase">
+                <tr className="bg-inset text-xs font-semibold tracking-wider text-ink-faint uppercase">
                   <th className="py-3 pl-4 pr-3">Material</th>
                   <th className="px-3 py-3">Category</th>
                   <th className="px-3 py-3 text-right">Min Buyout</th>
@@ -129,7 +129,7 @@ export function MaterialsBoard({ materials }: { materials: MaterialMoverRow[] })
                   <th className="py-3 pl-3 pr-4 text-right">Recipes</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
+              <tbody className="divide-y divide-line/45">
                 {filtered.map((m) => (
                   <tr key={m.itemId} className="ledger-interactive hover:bg-panel/60">
                     <td className="py-3 pl-4 pr-3">
@@ -140,12 +140,10 @@ export function MaterialsBoard({ materials }: { materials: MaterialMoverRow[] })
                             alt={m.name}
                             width={32}
                             height={32}
-                            className={`wow-slot h-8 w-8 shrink-0 rounded border bg-inset ${qualityBorderClass(
-                              m.quality,
-                            )}`}
+                            className="wow-slot h-8 w-8 shrink-0 rounded bg-inset"
                           />
                         ) : (
-                          <div className="h-8 w-8 shrink-0 rounded border border-line bg-inset" />
+                          <div className="h-8 w-8 shrink-0 rounded bg-inset" />
                         )}
                         <span className={`font-semibold group-hover:underline ${qualityColorClass(m.quality)}`}>
                           {m.name}
@@ -159,7 +157,7 @@ export function MaterialsBoard({ materials }: { materials: MaterialMoverRow[] })
                     <td className="px-3 py-3 text-right">
                       <CoinValue copper={m.marketValue} />
                     </td>
-                    <td className="font-mono-num px-3 py-3 text-right text-xs font-semibold">
+                    <td className="font-mono-num px-3 py-3 text-right text-xs font-medium">
                       {m.pctVs7d !== null ? (
                         <span
                           className={`inline-flex items-center gap-1 ${

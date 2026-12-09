@@ -29,7 +29,6 @@ import { CoinValue } from "@/components/CoinValue";
 import { PriceTrendChart } from "@/components/PriceTrendChart";
 import {
   formatRelativeTime,
-  qualityBorderClass,
   qualityColorClass,
   wowheadClassicUrl,
 } from "@/lib/format";
@@ -107,19 +106,19 @@ function SkillBadge({
   const diff = getSkillDifficulty(recipe, userSkill);
 
   const badgeStyles: Record<SkillDifficulty, string> = {
-    orange: "border-[#D97736]/60 bg-[#D97736]/15 text-[#F09A5E]",
-    yellow: "border-gold/50 bg-gold/12 text-gold",
-    green: "border-profit/50 bg-profit/12 text-profit",
-    grey: "border-line bg-inset text-ink-faint",
-    unknown: "border-line bg-inset text-ink-dim",
+    orange: "text-[#e59257]",
+    yellow: "text-gold",
+    green: "text-profit",
+    grey: "text-ink-faint",
+    unknown: "text-ink-dim",
   };
 
   const dotStyles: Record<SkillDifficulty, string> = {
-    orange: "bg-[#F09A5E]",
+    orange: "bg-[#e59257]",
     yellow: "bg-gold",
     green: "bg-profit",
-    grey: "bg-ink-faint",
-    unknown: "bg-ink-faint",
+    grey: "bg-ink-faint/60",
+    unknown: "bg-ink-faint/60",
   };
 
   const title =
@@ -138,7 +137,7 @@ function SkillBadge({
   return (
     <span
       title={title}
-      className={`font-mono-num inline-flex items-center gap-2 rounded border px-2 py-1 text-xs font-medium ${badgeStyles[diff]}`}
+      className={`font-mono-num inline-flex items-center gap-1.5 text-xs font-medium ${badgeStyles[diff]}`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${dotStyles[diff]}`} aria-hidden />
       {recipe.professionId === 0 ? "Any" : recipe.requiredSkill}
@@ -147,20 +146,16 @@ function SkillBadge({
 }
 
 function LiquidityBadge({ level, auctions }: { level: CraftProfitRow["liquidity"]; auctions: number }) {
-  const styles =
-    level === "high"
-      ? "border-profit/40 bg-profit/10 text-profit"
-      : level === "medium"
-        ? "border-gold/40 bg-gold/10 text-gold"
-        : "border-line bg-inset text-ink-faint";
+  const tone =
+    level === "high" ? "text-profit" : level === "medium" ? "text-gold" : "text-ink-faint";
   return (
     <span
-      className={`font-mono-num inline-flex items-center gap-2 rounded border px-2 py-1 text-xs font-medium ${styles}`}
+      className={`font-mono-num inline-flex items-center gap-1.5 text-xs font-medium ${tone}`}
       title={`${auctions} active Auction House listings`}
     >
       <span
         className={`h-1.5 w-1.5 rounded-full ${
-          level === "high" ? "bg-profit" : level === "medium" ? "bg-gold" : "bg-ink-faint"
+          level === "high" ? "bg-profit" : level === "medium" ? "bg-gold" : "bg-ink-faint/60"
         }`}
         aria-hidden
       />
@@ -176,7 +171,7 @@ function ChartSkeleton() {
         <div className="skeleton-bar h-3 w-40 rounded" />
         <div className="skeleton-bar h-6 w-24 rounded" />
       </div>
-      <div className="flex flex-1 items-end gap-2 border-b border-line pt-4 pb-2">
+      <div className="flex flex-1 items-end gap-2 border-b border-line/45 pt-4 pb-2">
         {[42, 58, 52, 74, 66, 84, 70, 62, 78, 88, 64, 72].map((pct, i) => (
           <div
             key={i}
@@ -577,7 +572,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
   return (
     <div className="flex flex-col gap-6">
       {/* Asymmetric Ledger Masthead + Live Market Ticker */}
-      <section className="flex flex-col justify-between gap-4 border-b border-line pb-6 lg:flex-row lg:items-end">
+      <section className="flex flex-col justify-between gap-4 pb-1 lg:flex-row lg:items-end">
         <div className="max-w-xl">
           <h1 className="heading-1">Crafting Ledger</h1>
           <p className="body-1 mt-2">
@@ -586,8 +581,8 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
           </p>
         </div>
 
-        {/* Unified Market Strip (replaces 4 generic KPI boxes) */}
-        <div className="grid grid-cols-2 divide-y divide-line overflow-hidden rounded-lg border border-line bg-raised sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        {/* Unified Market Strip */}
+        <div className="grid grid-cols-2 divide-y divide-line/45 overflow-hidden rounded-md bg-raised sm:grid-cols-4 sm:divide-x sm:divide-y-0">
           <button
             type="button"
             disabled={!topFlip}
@@ -645,10 +640,10 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
       </section>
 
       {/* Profession Strip + Filter Bar */}
-      <section className="flex flex-col gap-4 rounded-lg border border-line bg-raised p-4">
+      <section className="flex flex-col gap-4 rounded-md bg-raised p-4">
         {/* Profession Tabs */}
         <div
-          className="flex flex-wrap items-center gap-1 border-b border-line pb-3"
+          className="flex flex-wrap items-center gap-1 pb-1"
           role="tablist"
           aria-label="Professions"
         >
@@ -676,12 +671,12 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                   setProfession(tab.key);
                   setShowAllCatsForProf(false);
                 }}
-                className={`ledger-interactive min-h-9 rounded border px-3 py-1 text-xs font-semibold ${
+                className={`ledger-interactive min-h-9 rounded px-3 py-1 text-xs font-medium ${
                   active
-                    ? "border-gold bg-panel text-gold"
+                    ? "bg-panel text-gold"
                     : hasSkill
-                      ? "border-profit/40 bg-inset text-profit hover:border-profit"
-                      : "border-transparent bg-transparent text-ink-dim hover:border-line hover:bg-inset hover:text-ink"
+                      ? "bg-profit/10 text-profit hover:bg-profit/15"
+                      : "text-ink-dim hover:bg-inset hover:text-ink"
                 }`}
               >
                 {tab.label}
@@ -705,7 +700,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search recipe, output, or reagent (e.g. Salt, Flask, Dreamfoil)…"
               aria-label="Search recipes or reagents"
-              className="ledger-interactive h-10 w-full rounded border border-line bg-inset pl-9 pr-8 text-sm text-ink placeholder:text-ink-faint focus:border-gold focus:outline-none"
+              className="ledger-interactive h-10 w-full rounded bg-inset pl-9 pr-8 text-sm text-ink placeholder:text-ink-faint hover:bg-panel/60 focus:bg-panel focus:outline-none"
             />
             {search ? (
               <button
@@ -725,10 +720,10 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
               onClick={toggleHideCooldowns}
               aria-pressed={hideCooldowns}
               title="Hide cooldown crafts (Transmutations, Mooncloth, Salt Shaker — from game data)"
-              className={`ledger-interactive inline-flex h-10 items-center gap-2 rounded border px-3 text-xs font-medium ${
+              className={`ledger-interactive inline-flex h-10 items-center gap-2 rounded px-3 text-xs font-medium ${
                 hideCooldowns
-                  ? "border-amber bg-amber/15 text-amber"
-                  : "border-line bg-inset text-ink-dim hover:border-line-strong hover:text-ink"
+                  ? "bg-amber/15 text-amber"
+                  : "bg-inset text-ink-dim hover:bg-panel hover:text-ink"
               }`}
             >
               <Clock size={14} strokeWidth={1.75} aria-hidden />
@@ -738,10 +733,10 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
               type="button"
               onClick={() => setProfitableOnly((v) => !v)}
               aria-pressed={profitableOnly}
-              className={`ledger-interactive inline-flex h-10 items-center rounded border px-3 text-xs font-medium ${
+              className={`ledger-interactive inline-flex h-10 items-center rounded px-3 text-xs font-medium ${
                 profitableOnly
-                  ? "border-profit/60 bg-profit/12 text-profit"
-                  : "border-line bg-inset text-ink-dim hover:border-line-strong hover:text-ink"
+                  ? "bg-profit/12 text-profit"
+                  : "bg-inset text-ink-dim hover:bg-panel hover:text-ink"
               }`}
             >
               Profitable only
@@ -750,10 +745,10 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
               type="button"
               onClick={() => setHideSpikes((v) => !v)}
               aria-pressed={hideSpikes}
-              className={`ledger-interactive inline-flex h-10 items-center rounded border px-3 text-xs font-medium ${
+              className={`ledger-interactive inline-flex h-10 items-center rounded px-3 text-xs font-medium ${
                 hideSpikes
-                  ? "border-gold/60 bg-gold/12 text-gold"
-                  : "border-line bg-inset text-ink-dim hover:border-line-strong hover:text-ink"
+                  ? "bg-panel text-gold"
+                  : "bg-inset text-ink-dim hover:bg-panel hover:text-ink"
               }`}
             >
               Hide spikes
@@ -762,10 +757,10 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
               type="button"
               onClick={() => setMinLiquidity((v) => !v)}
               aria-pressed={minLiquidity}
-              className={`ledger-interactive inline-flex h-10 items-center rounded border px-3 text-xs font-medium ${
+              className={`ledger-interactive inline-flex h-10 items-center rounded px-3 text-xs font-medium ${
                 minLiquidity
-                  ? "border-gold/60 bg-gold/12 text-gold"
-                  : "border-line bg-inset text-ink-dim hover:border-line-strong hover:text-ink"
+                  ? "bg-panel text-gold"
+                  : "bg-inset text-ink-dim hover:bg-panel hover:text-ink"
               }`}
             >
               Active supply
@@ -775,10 +770,10 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                 type="button"
                 onClick={() => setCategoriesOpen((v) => !v)}
                 aria-expanded={categoriesOpen}
-                className={`ledger-interactive inline-flex h-10 items-center gap-2 rounded border px-3 text-xs font-medium ${
+                className={`ledger-interactive inline-flex h-10 items-center gap-2 rounded px-3 text-xs font-medium ${
                   categoriesOpen || hiddenInActiveCount > 0
-                    ? "border-gold/60 bg-gold/12 text-gold"
-                    : "border-line bg-inset text-ink-dim hover:border-line-strong hover:text-ink"
+                    ? "bg-panel text-gold"
+                    : "bg-inset text-ink-dim hover:bg-panel hover:text-ink"
                 }`}
               >
                 <Filter size={14} strokeWidth={1.75} aria-hidden />
@@ -790,7 +785,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
               aria-label="Sort crafts by"
-              className="ledger-interactive h-10 rounded border border-line bg-inset px-3 text-xs font-medium text-ink focus:border-gold focus:outline-none"
+              className="ledger-interactive h-10 rounded bg-inset px-3 text-xs font-medium text-ink hover:bg-panel focus:bg-panel focus:outline-none"
             >
               <option value="profit">Sort: Net profit</option>
               <option value="roi">Sort: ROI %</option>
@@ -802,7 +797,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
         </div>
 
         {/* Character Profession Level Strip */}
-        <div className="flex flex-col gap-3 rounded border border-line bg-inset px-4 py-3">
+        <div className="flex flex-col gap-3 rounded bg-inset px-4 py-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {isSkillProfession ? (
               <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -819,7 +814,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                     placeholder="1–300"
                     value={activeProfSkill ?? ""}
                     onChange={(e) => updateProfessionSkill(profession, e.target.value)}
-                    className="font-mono-num h-8 w-20 rounded border border-line-strong bg-raised px-2 text-xs font-semibold text-gold placeholder:font-normal placeholder:text-ink-faint focus:border-gold focus:outline-none"
+                    className="font-mono-num h-8 w-20 rounded bg-raised px-2 text-xs font-semibold text-gold placeholder:font-normal placeholder:text-ink-faint focus:bg-panel focus:outline-none"
                   />
                   <span className="text-ink-faint">/ 300</span>
                 </div>
@@ -829,10 +824,10 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                       key={preset}
                       type="button"
                       onClick={() => updateProfessionSkill(profession, String(preset))}
-                      className={`ledger-interactive font-mono-num h-8 rounded border px-2 text-xs font-medium ${
+                      className={`ledger-interactive font-mono-num h-8 rounded px-2 text-xs font-medium ${
                         activeProfSkill === preset
-                          ? "border-gold bg-panel text-gold"
-                          : "border-line bg-raised text-ink-dim hover:border-line-strong hover:text-ink"
+                          ? "bg-panel text-gold"
+                          : "bg-raised text-ink-dim hover:bg-panel hover:text-ink"
                       }`}
                     >
                       {preset}
@@ -842,7 +837,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                     <button
                       type="button"
                       onClick={() => updateProfessionSkill(profession, "")}
-                      className="ledger-interactive h-8 rounded border border-line px-2 text-xs text-ink-dim hover:border-loss hover:text-loss"
+                      className="ledger-interactive h-8 rounded bg-raised px-2 text-xs text-ink-dim hover:bg-loss/15 hover:text-loss"
                     >
                       Clear
                     </button>
@@ -859,7 +854,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                   configuredSkills.map(([name, lvl]) => (
                     <span
                       key={name}
-                      className="inline-flex items-center gap-2 rounded border border-profit/40 bg-profit/10 px-2 py-1 text-xs font-medium text-profit"
+                      className="inline-flex items-center gap-2 rounded bg-profit/10 px-2 py-1 text-xs font-medium text-profit"
                     >
                       {name} <span className="font-mono-num font-semibold">{lvl}</span>
                       <button
@@ -883,10 +878,10 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                     type="button"
                     onClick={() => setEligibleOnly((v) => !v)}
                     aria-pressed={eligibleOnly}
-                    className={`ledger-interactive h-8 rounded border px-3 text-xs font-medium ${
+                    className={`ledger-interactive h-8 rounded px-3 text-xs font-medium ${
                       eligibleOnly
-                        ? "border-profit/60 bg-profit/12 text-profit"
-                        : "border-line bg-raised text-ink-dim hover:text-ink"
+                        ? "bg-profit/12 text-profit"
+                        : "bg-raised text-ink-dim hover:bg-panel hover:text-ink"
                     }`}
                   >
                     Eligible only
@@ -896,10 +891,10 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                     onClick={() => setSkillUpsOnly((v) => !v)}
                     aria-pressed={skillUpsOnly}
                     title="Hide grey crafts — show only recipes that still grant skill-ups"
-                    className={`ledger-interactive h-8 rounded border px-3 text-xs font-medium ${
+                    className={`ledger-interactive h-8 rounded px-3 text-xs font-medium ${
                       skillUpsOnly
-                        ? "border-[#D97736] bg-[#D97736]/15 text-[#F09A5E]"
-                        : "border-line bg-raised text-ink-dim hover:text-ink"
+                        ? "bg-[#D97736]/15 text-[#e59257]"
+                        : "bg-raised text-ink-dim hover:bg-panel hover:text-ink"
                     }`}
                   >
                     Skill-ups only
@@ -910,7 +905,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                 type="button"
                 onClick={() => setSkillsDrawerOpen((v) => !v)}
                 aria-expanded={skillsDrawerOpen}
-                className="ledger-interactive h-8 rounded border border-gold/50 bg-panel px-3 text-xs font-semibold text-gold hover:border-gold"
+                className="ledger-interactive h-8 rounded bg-panel px-3 text-xs font-semibold text-gold hover:bg-gold/15"
               >
                 {skillsDrawerOpen ? "Close skills" : hasAnySkillConfigured ? "Edit skills" : "Set skills"}
               </button>
@@ -918,7 +913,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
           </div>
 
           {skillsDrawerOpen ? (
-            <div className="border-t border-line pt-3">
+            <div className="border-t border-line/45 pt-3">
               <div className="mb-3 flex items-center justify-between text-xs text-ink-faint">
                 <span>Enter your character&apos;s profession levels (1–300). Saved in this browser.</span>
                 {hasAnySkillConfigured ? (
@@ -935,10 +930,10 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                 {SKILL_PROFESSION_ORDER.map((name) => (
                   <label
                     key={name}
-                    className={`flex items-center justify-between gap-2 rounded border px-3 py-2 text-xs ${
+                    className={`flex items-center justify-between gap-2 rounded px-3 py-2 text-xs ${
                       mySkills[name]
-                        ? "border-profit/40 bg-profit/10 text-ink"
-                        : "border-line bg-raised text-ink-dim"
+                        ? "bg-profit/10 text-ink"
+                        : "bg-raised text-ink-dim"
                     }`}
                   >
                     <span className="truncate font-medium">{name}</span>
@@ -949,7 +944,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                       placeholder="—"
                       value={mySkills[name] ?? ""}
                       onChange={(e) => updateProfessionSkill(name, e.target.value)}
-                      className="font-mono-num w-14 rounded border border-line bg-inset px-2 py-1 text-right text-xs font-semibold text-gold placeholder:text-ink-faint focus:border-gold focus:outline-none"
+                      className="font-mono-num w-14 rounded bg-inset px-2 py-1 text-right text-xs font-semibold text-gold placeholder:text-ink-faint focus:bg-panel focus:outline-none"
                     />
                   </label>
                 ))}
@@ -960,7 +955,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
 
         {/* Category Exclusions */}
         {isSingleProfession || categoriesOpen ? (
-          <div className="flex flex-col gap-3 border-t border-line pt-3">
+          <div className="flex flex-col gap-3 border-t border-line/45 pt-3">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2 text-ink-faint">
                 <Filter size={13} strokeWidth={1.75} className="text-gold" aria-hidden />
@@ -974,10 +969,10 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                   <button
                     type="button"
                     onClick={() => excludeCategoryBatch(gearCategoryKeys, !allGearExcluded)}
-                    className={`ledger-interactive rounded border px-2 py-1 text-xs font-medium ${
+                    className={`ledger-interactive rounded px-2.5 py-1 text-xs font-medium ${
                       allGearExcluded
-                        ? "border-amber bg-amber/15 text-amber"
-                        : "border-line bg-inset text-ink-dim hover:text-ink"
+                        ? "bg-amber/15 text-amber"
+                        : "bg-inset text-ink-dim hover:bg-panel hover:text-ink"
                     }`}
                   >
                     {allGearExcluded ? "Show gear slots" : `Hide gear (${gearCategoryKeys.length})`}
@@ -992,7 +987,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                         false,
                       )
                     }
-                    className="ledger-interactive rounded border border-line px-2 py-1 text-xs text-ink-dim hover:border-gold hover:text-gold"
+                    className="ledger-interactive rounded bg-inset px-2.5 py-1 text-xs text-ink-dim hover:bg-panel hover:text-gold"
                   >
                     Show all ({hiddenInActiveCount} hidden)
                   </button>
@@ -1015,12 +1010,12 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                     type="button"
                     onClick={() => toggleCategoryExcluded(cat.key)}
                     aria-pressed={!isExcluded}
-                    className={`ledger-interactive inline-flex items-center gap-2 rounded border px-2 py-1 text-xs font-medium ${
+                    className={`ledger-interactive inline-flex items-center gap-2 rounded px-2.5 py-1 text-xs font-medium ${
                       isExcluded
-                        ? "border-line bg-inset text-ink-faint line-through hover:border-line-strong hover:text-ink-dim"
+                        ? "bg-inset text-ink-faint line-through hover:text-ink-dim"
                         : cat.isCooldownCat
-                          ? "border-amber/50 bg-amber/12 text-amber hover:border-amber"
-                          : "border-line-strong bg-panel text-ink-dim hover:border-gold/60 hover:text-ink"
+                          ? "bg-amber/12 text-amber hover:bg-amber/20"
+                          : "bg-panel text-ink-dim hover:text-ink"
                     }`}
                   >
                     {isExcluded ? <EyeOff size={12} strokeWidth={1.75} aria-hidden /> : null}
@@ -1033,7 +1028,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                 <button
                   type="button"
                   onClick={() => setShowAllCatsForProf((v) => !v)}
-                  className="ledger-interactive rounded border border-line bg-inset px-2 py-1 text-xs font-medium text-gold hover:border-gold"
+                  className="ledger-interactive rounded bg-inset px-2.5 py-1 text-xs font-medium text-gold hover:bg-panel"
                 >
                   {showAllCatsForProf ? "Show fewer" : `+${activeCategories.length - 12} more`}
                 </button>
@@ -1049,7 +1044,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
           shoppingSummary.entries.length > 0 ? "xl:grid-cols-[minmax(0,1fr)_360px]" : ""
         }`}
       >
-        <div className="overflow-hidden rounded-lg border border-line bg-raised">
+        <div className="overflow-hidden rounded-md bg-raised">
           {filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-3 px-6 py-16 text-center">
               <Hammer size={24} strokeWidth={1.75} className="text-ink-faint" aria-hidden />
@@ -1065,7 +1060,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                 <button
                   type="button"
                   onClick={resetAllFilters}
-                  className="ledger-interactive mt-2 inline-flex h-10 items-center gap-2 rounded border border-gold/60 bg-panel px-4 text-xs font-semibold text-gold hover:border-gold"
+                  className="ledger-interactive mt-2 inline-flex h-10 items-center gap-2 rounded bg-panel px-4 text-xs font-semibold text-gold hover:bg-gold/15"
                 >
                   <RotateCcw size={14} strokeWidth={1.75} aria-hidden />
                   Reset filters
@@ -1076,7 +1071,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[840px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-line bg-rail text-xs font-semibold tracking-wider text-ink-faint uppercase">
+                  <tr className="bg-inset text-xs font-semibold tracking-wider text-ink-faint uppercase">
                     <th className="py-3 pl-4 pr-3">Craft</th>
                     <th className="px-3 py-3">Skill</th>
                     <th className="px-3 py-3 text-right">Mat Cost</th>
@@ -1087,7 +1082,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                     <th className="py-3 pl-3 pr-4 text-right">Queue</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-line">
+                <tbody className="divide-y divide-line/45">
                   {filtered.slice(0, 120).map((recipe) => {
                     const isExpanded = expandedId === recipe.recipeId;
                     const queued = cart[recipe.recipeId] ?? 0;
@@ -1117,12 +1112,10 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                                   alt={recipe.craftedItemName}
                                   width={36}
                                   height={36}
-                                  className={`wow-slot h-9 w-9 shrink-0 rounded border bg-inset ${qualityBorderClass(
-                                    recipe.craftedQuality,
-                                  )}`}
+                                  className="wow-slot h-9 w-9 shrink-0 rounded bg-inset"
                                 />
                               ) : (
-                                <div className="h-9 w-9 shrink-0 rounded border border-line bg-inset" />
+                                <div className="h-9 w-9 shrink-0 rounded bg-inset" />
                               )}
                               <div className="min-w-0">
                                 <div className="flex flex-wrap items-center gap-2">
@@ -1134,13 +1127,13 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                                     {recipe.craftedItemName}
                                   </span>
                                   {recipe.craftedQty > 1 ? (
-                                    <span className="font-mono-num rounded border border-line-strong bg-inset px-1.5 py-0.5 text-xs font-semibold text-gold">
+                                    <span className="font-mono-num rounded bg-inset px-1.5 py-0.5 text-xs font-medium text-gold">
                                       ×{recipe.craftedQty}
                                     </span>
                                   ) : null}
                                   {recipe.isCooldown ? (
                                     <span
-                                      className="inline-flex items-center gap-1 rounded border border-amber/40 bg-amber/12 px-1.5 py-0.5 text-xs font-medium text-amber"
+                                      className="inline-flex items-center gap-1 text-xs font-medium text-amber"
                                       title={
                                         recipe.cooldownHours
                                           ? `${recipe.cooldownHours}h cooldown (from game data)`
@@ -1153,7 +1146,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                                   ) : null}
                                   {recipe.usesCraftChain ? (
                                     <span
-                                      className="inline-flex items-center gap-1 rounded border border-profit/40 bg-profit/10 px-1.5 py-0.5 text-xs font-medium text-profit"
+                                      className="inline-flex items-center gap-1 text-xs font-medium text-profit"
                                       title="Cheaper when crafting intermediate reagent yourself"
                                     >
                                       <Sparkles size={11} strokeWidth={1.75} aria-hidden />
@@ -1162,7 +1155,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                                   ) : null}
                                   {recipe.spikeWarning ? (
                                     <span
-                                      className="inline-flex items-center gap-1 rounded border border-amber/40 bg-amber/12 px-1.5 py-0.5 text-xs font-medium text-amber"
+                                      className="inline-flex items-center gap-1 text-xs font-medium text-amber"
                                       title="Output price looks abnormally spiked vs 7d average or thin supply"
                                     >
                                       <AlertTriangle size={11} strokeWidth={1.75} aria-hidden />
@@ -1205,7 +1198,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                           <td className="px-3 py-3 text-right font-semibold">
                             <CoinValue copper={recipe.netProfit} signed />
                           </td>
-                          <td className="font-mono-num px-3 py-3 text-right text-xs font-semibold">
+                          <td className="font-mono-num px-3 py-3 text-right text-xs font-medium">
                             {recipe.roiPct !== null ? (
                               <span
                                 className={
@@ -1230,7 +1223,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                             className="py-3 pl-3 pr-4 text-right"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            <div className="inline-flex items-center gap-1 rounded border border-line bg-inset p-1">
+                            <div className="inline-flex items-center gap-1 rounded bg-inset p-1">
                               {queued > 0 ? (
                                 <>
                                   <button
@@ -1287,7 +1280,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                                     </div>
                                   </div>
 
-                                  <div className="divide-y divide-line rounded-lg border border-line bg-raised">
+                                  <div className="divide-y divide-line/45 overflow-hidden rounded-md bg-raised">
                                     {recipe.reagents.map((r) => (
                                       <div
                                         key={r.itemId}
@@ -1300,9 +1293,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                                               alt={r.itemName}
                                               width={28}
                                               height={28}
-                                              className={`wow-slot h-7 w-7 shrink-0 rounded border bg-inset ${qualityBorderClass(
-                                                r.quality,
-                                              )}`}
+                                              className="wow-slot h-7 w-7 shrink-0 rounded bg-inset"
                                             />
                                           ) : null}
                                           <div className="min-w-0">
@@ -1316,11 +1307,9 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                                             </Link>
                                             <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-ink-faint">
                                               {r.source === "vendor" ? (
-                                                <span className="rounded border border-line bg-inset px-1.5 py-0.5 text-ink-dim">
-                                                  Vendor
-                                                </span>
+                                                <span className="text-ink-dim">Vendor</span>
                                               ) : r.source === "craft" && r.craftAlternative ? (
-                                                <span className="rounded border border-profit/40 bg-profit/10 px-1.5 py-0.5 font-medium text-profit">
+                                                <span className="font-medium text-profit">
                                                   Craft via {r.craftAlternative.professionName} (save{" "}
                                                   <CoinValue copper={r.craftAlternative.savingsPerUnit} /> ea)
                                                 </span>
@@ -1351,7 +1340,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                                 </div>
 
                                 {/* Inline Trend Graph */}
-                                <div className="rounded-lg border border-line bg-raised p-4">
+                                <div className="rounded-md bg-raised p-4">
                                   <div className="mb-3 flex items-center justify-between gap-2">
                                     <h3 className="label-1 truncate">
                                       {recipe.craftedItemName} — Price &amp; Supply
@@ -1363,14 +1352,14 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                                   {histState === "loading" || !histState ? (
                                     <ChartSkeleton />
                                   ) : histState === "error" ? (
-                                    <div className="flex h-[200px] flex-col items-center justify-center gap-2 rounded border border-line bg-inset p-4 text-center">
+                                    <div className="flex h-[200px] flex-col items-center justify-center gap-2 rounded bg-inset p-4 text-center">
                                       <p className="text-xs text-loss">
                                         Could not load hourly price history for this item.
                                       </p>
                                       <button
                                         type="button"
                                         onClick={() => fetchItemHistory(recipe.craftedItemId)}
-                                        className="ledger-interactive rounded border border-line-strong bg-raised px-3 py-1 text-xs font-medium text-ink hover:border-gold hover:text-gold"
+                                        className="ledger-interactive rounded bg-raised px-3 py-1 text-xs font-medium text-ink hover:bg-panel hover:text-gold"
                                       >
                                         Retry
                                       </button>
@@ -1394,8 +1383,8 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
 
         {/* Sticky Craft & Buy Queue */}
         {shoppingSummary.entries.length > 0 ? (
-          <aside className="flex flex-col gap-4 self-start rounded-lg border border-gold/50 bg-raised p-4 xl:sticky xl:top-20">
-            <div className="flex items-center justify-between border-b border-line pb-3">
+          <aside className="flex flex-col gap-4 self-start rounded-md bg-raised p-4 xl:sticky xl:top-20">
+            <div className="flex items-center justify-between pb-1">
               <div className="flex items-center gap-2">
                 <ShoppingCart size={16} strokeWidth={1.75} className="text-gold" aria-hidden />
                 <h2 className="heading-2">Craft &amp; Buy List</h2>
@@ -1414,7 +1403,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
               {shoppingSummary.entries.map(({ recipe, qty }) => (
                 <div
                   key={recipe.recipeId}
-                  className="flex items-center justify-between gap-2 rounded border border-line bg-inset px-3 py-2 text-xs"
+                  className="flex items-center justify-between gap-2 rounded bg-inset px-3 py-2 text-xs"
                 >
                   <span className="truncate font-medium text-ink">
                     <span className="font-mono-num text-gold">{qty}×</span> {recipe.craftedItemName}
@@ -1437,7 +1426,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
             {shoppingSummary.ahMats.length > 0 ? (
               <div className="flex flex-col gap-2">
                 <div className="label-1">Buy on Auction House ({shoppingSummary.ahMats.length})</div>
-                <div className="max-h-56 divide-y divide-line overflow-y-auto rounded border border-line bg-inset">
+                <div className="max-h-56 divide-y divide-line/45 overflow-y-auto rounded bg-inset">
                   {shoppingSummary.ahMats.map((mat) => (
                     <div
                       key={mat.itemId}
@@ -1457,7 +1446,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
             {shoppingSummary.vendorMats.length > 0 ? (
               <div className="flex flex-col gap-2">
                 <div className="label-1">Buy from Vendor ({shoppingSummary.vendorMats.length})</div>
-                <div className="divide-y divide-line rounded border border-line bg-inset text-xs text-ink-dim">
+                <div className="divide-y divide-line/45 rounded bg-inset text-xs text-ink-dim">
                   {shoppingSummary.vendorMats.map((m) => (
                     <div key={m.itemId} className="flex justify-between px-3 py-2">
                       <span>
@@ -1470,7 +1459,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
               </div>
             ) : null}
 
-            <div className="flex flex-col gap-2 border-t border-line pt-3 text-xs">
+            <div className="flex flex-col gap-2 border-t border-line/45 pt-3 text-xs">
               <div className="flex justify-between text-ink-dim">
                 <span>Material cost</span>
                 <CoinValue copper={shoppingSummary.totalCost} />
@@ -1479,7 +1468,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                 <span>Net revenue (after 5%)</span>
                 <CoinValue copper={shoppingSummary.totalGross - shoppingSummary.totalAhCut} />
               </div>
-              <div className="flex justify-between border-t border-line pt-2 text-sm font-semibold">
+              <div className="flex justify-between border-t border-line/45 pt-2 text-sm font-semibold">
                 <span className="text-ink">Expected profit</span>
                 <CoinValue copper={shoppingSummary.totalProfit} signed />
               </div>
@@ -1490,7 +1479,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                 type="button"
                 onClick={() => copyShoppingList("auctionator")}
                 disabled={shoppingSummary.ahMats.length === 0}
-                className="ledger-interactive inline-flex h-10 items-center justify-center gap-2 rounded border border-gold bg-gold/15 px-3 text-xs font-semibold text-gold hover:bg-gold/25 disabled:opacity-40"
+                className="ledger-interactive inline-flex h-10 items-center justify-center gap-2 rounded bg-gold px-3 text-xs font-semibold text-ground hover:bg-gold-bright disabled:opacity-40"
               >
                 {copiedMode === "auctionator" ? (
                   <Check size={14} strokeWidth={1.75} aria-hidden />
@@ -1503,7 +1492,7 @@ export function CraftingWorkbench({ data }: { data: DashboardPayload }) {
                 type="button"
                 onClick={() => copyShoppingList("tsm")}
                 disabled={shoppingSummary.ahMats.length === 0}
-                className="ledger-interactive inline-flex h-10 items-center justify-center gap-2 rounded border border-line-strong bg-panel px-3 text-xs font-semibold text-ink hover:border-gold hover:text-gold disabled:opacity-40"
+                className="ledger-interactive inline-flex h-10 items-center justify-center gap-2 rounded bg-panel px-3 text-xs font-semibold text-ink hover:bg-gold/15 hover:text-gold disabled:opacity-40"
               >
                 {copiedMode === "tsm" ? (
                   <Check size={14} strokeWidth={1.75} aria-hidden />

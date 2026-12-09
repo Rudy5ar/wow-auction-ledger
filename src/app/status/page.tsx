@@ -30,7 +30,7 @@ export default async function StatusPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="flex flex-col justify-between gap-4 border-b border-line pb-6 lg:flex-row lg:items-end">
+      <section className="flex flex-col justify-between gap-4 pb-1 lg:flex-row lg:items-end">
         <div className="max-w-xl">
           <h1 className="heading-1">Sync Status</h1>
           <p className="body-1 mt-2">
@@ -40,7 +40,7 @@ export default async function StatusPage() {
         </div>
 
         {/* Unified Health Strip */}
-        <div className="grid grid-cols-2 divide-y divide-line overflow-hidden rounded-lg border border-line bg-raised sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        <div className="grid grid-cols-2 divide-y divide-line/45 overflow-hidden rounded-md bg-raised sm:grid-cols-4 sm:divide-x sm:divide-y-0">
           <div className="px-4 py-3">
             <div className="label-1">Last Snapshot</div>
             <div className="font-mono-num mt-1 text-base font-semibold text-profit">
@@ -73,9 +73,9 @@ export default async function StatusPage() {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
-        <section className="rounded-lg border border-line bg-raised p-6">
+        <section className="rounded-md bg-raised p-6">
           <h2 className="heading-2">Indexed Professions</h2>
-          <ul className="mt-4 divide-y divide-line text-sm">
+          <ul className="mt-4 divide-y divide-line/45 text-sm">
             {profEntries.map(([name, count]) => (
               <li key={name} className="flex items-center justify-between py-2">
                 <span className="text-ink">{name}</span>
@@ -87,14 +87,14 @@ export default async function StatusPage() {
           </ul>
         </section>
 
-        <section className="overflow-hidden rounded-lg border border-line bg-raised">
-          <div className="border-b border-line px-6 py-4">
+        <section className="overflow-hidden rounded-md bg-raised">
+          <div className="px-6 py-4">
             <h2 className="heading-2">Recent Ingestion Runs</h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-line bg-rail text-xs font-semibold tracking-wider text-ink-faint uppercase">
+                <tr className="bg-inset text-xs font-semibold tracking-wider text-ink-faint uppercase">
                   <th className="py-3 pl-6 pr-3">Time</th>
                   <th className="px-3 py-3">Status</th>
                   <th className="px-3 py-3 text-right">Auctions</th>
@@ -103,7 +103,7 @@ export default async function StatusPage() {
                   <th className="py-3 pl-3 pr-6">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
+              <tbody className="divide-y divide-line/45">
                 {(runsRes.data ?? []).map((run) => (
                   <tr key={run.id} className="ledger-interactive hover:bg-panel/50">
                     <td className="font-mono-num py-3 pl-6 pr-3 text-ink-dim">
@@ -111,12 +111,16 @@ export default async function StatusPage() {
                     </td>
                     <td className="px-3 py-3">
                       <span
-                        className={`inline-flex rounded border px-2 py-0.5 text-xs font-semibold uppercase ${
-                          run.status === "ok"
-                            ? "border-profit/40 bg-profit/12 text-profit"
-                            : "border-amber/40 bg-amber/12 text-amber"
+                        className={`inline-flex items-center gap-1.5 text-xs font-medium capitalize ${
+                          run.status === "ok" ? "text-profit" : "text-amber"
                         }`}
                       >
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            run.status === "ok" ? "bg-profit" : "bg-amber"
+                          }`}
+                          aria-hidden
+                        />
                         {run.status}
                       </span>
                     </td>

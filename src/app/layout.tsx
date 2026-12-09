@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Cinzel, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 
 import { AppShell } from "@/components/AppShell";
 import "./globals.css";
 
-const cinzel = Cinzel({
+const sourceSerif4 = Source_Serif_4({
   subsets: ["latin"],
-  variable: "--font-cinzel",
+  variable: "--font-source-serif-4",
   weight: ["600", "700"],
 });
 
@@ -39,7 +39,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cinzel.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      className={`${sourceSerif4.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
       <body className="min-h-screen bg-ground text-ink">
         <AppShell>{children}</AppShell>
